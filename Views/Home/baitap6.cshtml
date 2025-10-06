@@ -1,0 +1,56 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 400px;
+            height: 250px;
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        button {
+            margin: 5px;
+            padding: 6px 16px;
+        }
+    </style>
+</head>
+<body>
+    <h3>Slide Show Ảnh</h3>
+    <img id="slide" src="https://i.pinimg.com/1200x/e8/3e/0c/e83e0c21b5b1d4b51ad7ae4dc7db5fc6.jpg">
+    <br>
+    <button onclick="start()">Chạy</button>
+    <button onclick="stop()">Dừng</button>
+
+    <script>
+        let imgs = [
+            "https://ih1.redbubble.net/image.5763379233.4315/raf,360x360,075,t,fafafa:ca443f4786.jpg",
+            "https://play-lh.googleusercontent.com/XUzzPqPcjwdHVVbj2qjdGhKQbNxhyZ3yTsLw2Qehkjk3oDUyv0nlUD0YUMe2NZHjSjzk=w600-h300-pc0xffffff-pd",
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsL9r55bduGTRcR2Q4IrxSRRPCSN0lT5p1mg&s",
+            "https://res.cloudinary.com/dzdgpwtox/image/upload/w_600,c_scale,f_auto/v1736938201/designer-tool-uploads/bucket_3267/1736938198439.png",
+            "https://i.pinimg.com/1200x/e8/3e/0c/e83e0c21b5b1d4b51ad7ae4dc7db5fc6.jpg"
+        ];
+        let i = 0, t;
+        function start() {
+            if (t) return;
+            t = setInterval(() => {
+                i = (i + 1) % imgs.length;
+                slide.src = imgs[i];
+            }, 1500);
+        }
+        function stop() { clearInterval(t); t = null; }
+    </script>
+</body>
+</html>

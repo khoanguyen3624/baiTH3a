@@ -1,0 +1,76 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f0f0f0;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(4, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .card {
+            width: 100px;
+            height: 100px;
+            background-color: #333;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+            .card img {
+                width: 100%;
+                height: 100%;
+                border-radius: 8px;
+                display: none;
+            }
+
+            .card.flipped img {
+                display: block;
+            }
+
+            .card.flipped {
+                background-color: transparent;
+            }
+    </style>
+</head>
+<body>
+    <h2> Game Lật Hình Đơn Giản</h2>
+    <p>Nhấn vào ô để lật xem hình </p>
+
+    <div class="board" id="board"></div>
+    <script>
+    const imgs = [
+      "https://i.scdn.co/image/ab67616d00001e0208bed1963ebaf5fa0df8c753",
+      "https://m.media-amazon.com/images/I/31+8EYj8ZdL._UXNaN_FMjpg_QL85_.jpg",
+      "https://cdn.displate.com/artwork/270x380/2023-02-11/8b99e4df7f8e16c758c451d2e8b5f0c7_7b0c410eeb775f8e1ead79f717128033.jpg",
+      "https://i.scdn.co/image/ab67616d0000b273c414a4c878296a1465ea9f52",
+     
+    ];
+
+    const board = document.getElementById("board");
+
+    imgs.forEach(link => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<img src="${link}" alt="card">`;
+      card.onclick = () => card.classList.toggle("flipped");
+      board.appendChild(card);
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+</head>
+<body>
+    <h3>Thay đổi giao diện trang</h3>
+    Màu nền: <input type="text" id="MauNen" value="lightyellow"><br>
+    Màu chữ: <input type="text" id="MauChu" value="black"><br>
+    Tiêu đề: <input type="text" id="TieuDe" value="Trang mới"><br>
+    Trạng thái: <input type="text" id="TrangThai" value="Đang hoạt động"><br>
+    <button onclick="ThayDoi()">Thay đổi</button>
+
+    <script>
+        function ThayDoi() {
+            document.body.style.backgroundColor = document.getElementById("MauNen").value;
+        document.body.style.color = document.getElementById("MauChu").value;
+            document.title = document.getElementById("TieuDe").value;
+            window.status = document.getElementById("TrangThai").value;
+        }
+    </script>
+</body>
+</html>

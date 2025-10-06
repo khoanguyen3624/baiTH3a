@@ -1,0 +1,29 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+</head>
+<body>
+    <h3>In các số từ 1 đến n</h3>
+    <input type="text" id="txtSo" placeholder="Nhập số n">
+    <button onclick="InSo()">In số</button>
+    <p id="ketqua"></p>
+
+    <script>
+        function InSo() {
+            let n = parseInt(document.getElementById("txtSo").value);
+            let kq = "";
+            for (let i = 1; i <= n; i++) {
+                kq += i + " ";
+            }
+            document.getElementById("ketqua").innerText = kq;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+    <style>
+        div {
+            width: 80px;
+            height: 80px;
+            margin: 5px;
+            display: inline-block;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+<body>
+    <h3>Đổi màu các thẻ div</h3>
+    <div id="container"></div>
+    <br>
+    <button onclick="DoiMau()">Đổi màu</button>
+
+    <script>
+        for (let i = 1; i <= 10; i++) {
+            document.getElementById("container").innerHTML += `<div id='div${i}'></div>`;
+        }
+
+        function DoiMau() {
+            for (let i = 1; i <= 10; i++) {
+                let div = document.getElementById("div" + i);
+                if (i % 2 === 0) div.style.backgroundColor = "red";
+                else div.style.backgroundColor = "blue";
+            }
+        }
+    </script>
+</body>
+</html>
